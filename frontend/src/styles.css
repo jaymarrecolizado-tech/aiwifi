@@ -1,0 +1,155 @@
+* { box-sizing: border-box; }
+
+html, body, #root {
+  height: 100%;
+}
+
+:root {
+  --bg: #0f172a; /* slate-900 */
+  --panel: #111827; /* gray-900 */
+  --card: #1f2937; /* gray-800 */
+  --muted: #9ca3af; /* gray-400 */
+  --text: #f8fafc; /* slate-50 */
+  --accent: #3b82f6; /* blue-500 */
+  --accent-hover: #2563eb; /* blue-600 */
+  --border: #334155; /* slate-700 */
+  --success: #22c55e;
+  --danger: #ef4444;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color: var(--text);
+  background: radial-gradient(1200px 600px at 10% 0%, #0b1220 0%, var(--bg) 60%), var(--bg);
+}
+
+.container {
+  width: 100%;
+  height: 100vh;
+  margin: 0;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  background: linear-gradient(180deg, var(--panel), rgba(17,24,39,0.6));
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+}
+
+header h1 {
+  font-size: 22px;
+  letter-spacing: 0.3px;
+  margin: 0;
+}
+
+.status-legend { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.legend-item { display: inline-flex; align-items: center; gap: 8px; background: #0b1220; border: 1px solid var(--border); padding: 6px 10px; border-radius: 999px; color: var(--text); font-size: 13px; }
+.legend-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; box-shadow: 0 0 0 2px rgba(255,255,255,0.12) inset; }
+.legend-green { background: #22c55e; }
+.legend-red { background: #ef4444; }
+.legend-orange { background: orange; }
+.legend-blue { background: #3b82f6; }
+.legend-total { margin-left: 4px; font-weight: 700; color: var(--muted); }
+
+.controls,
+.query,
+.map-table {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.04), 0 10px 30px rgba(0,0,0,0.35);
+}
+
+.controls {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.filters { display: flex; gap: 8px; flex-wrap: wrap; }
+.exports { display: flex; gap: 8px; }
+
+.query-panel { display: flex; gap: 8px; }
+
+input {
+  background: #0b1220;
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 10px 12px;
+  border-radius: 10px;
+  outline: none;
+  min-width: 240px;
+}
+
+input::placeholder { color: var(--muted); }
+
+button {
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 14px;
+  cursor: pointer;
+  font-weight: 600;
+  box-shadow: 0 6px 18px rgba(59,130,246,0.25);
+  transition: background 0.2s ease, transform 0.05s ease;
+}
+
+button:hover { background: var(--accent-hover); }
+button:disabled { opacity: 0.6; cursor: not-allowed; }
+button:active { transform: translateY(1px); }
+
+.map-table {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 16px;
+  flex: 1;
+  min-height: 0; /* allow children to size within flex container */
+}
+
+.map { height: 100%; border-radius: 10px; overflow: hidden; }
+.table { overflow: auto; }
+
+.sites-table { width: 100%; border-collapse: collapse; }
+.sites-table th, .sites-table td { border-bottom: 1px solid var(--border); padding: 10px; }
+.sites-table thead th { background: #0b1220; position: sticky; top: 0; z-index: 1; }
+.sites-table tbody tr:hover { background: rgba(255,255,255,0.04); }
+.sites-table th { text-align: left; color: var(--muted); font-weight: 600; }
+
+.table-controls { display: flex; gap: 8px; padding-bottom: 8px; }
+
+.error {
+  color: #fecaca;
+  background: rgba(239,68,68,0.12);
+  border: 1px solid rgba(239,68,68,0.4);
+  padding: 10px 12px;
+  border-radius: 10px;
+}
+
+.loading {
+  position: fixed;
+  bottom: 16px;
+  right: 16px;
+  background: var(--panel);
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .map-table { grid-template-columns: 1fr; height: auto; }
+  .map { height: 420px; }
+}
